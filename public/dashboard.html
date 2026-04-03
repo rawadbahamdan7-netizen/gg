@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الحضور | نظام الحضور المدرسي</title>
+  <meta name="description" content="متابعة حضور وغياب الطلاب يومياً">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+  </div>
+
+  <div class="dashboard-container">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1>📊 لوحة الحضور</h1>
+      <div class="date-picker-wrapper">
+        <input type="date" id="datePicker" class="date-input">
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+      <div class="stat-card stat-total">
+        <div class="stat-number" id="totalCount">0</div>
+        <div class="stat-label">إجمالي الطلاب</div>
+        <div class="stat-icon">👥</div>
+      </div>
+      <div class="stat-card stat-present">
+        <div class="stat-number" id="presentCount">0</div>
+        <div class="stat-label">حاضر</div>
+        <div class="stat-icon">✅</div>
+      </div>
+      <div class="stat-card stat-absent">
+        <div class="stat-number" id="absentCount">0</div>
+        <div class="stat-label">غائب</div>
+        <div class="stat-icon">❌</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="attendance-progress">
+      <div class="progress-header">
+        <span>نسبة الحضور</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="present" id="tabPresent">✅ الحاضرين</button>
+      <button class="tab" data-tab="absent" id="tabAbsent">❌ الغائبين</button>
+    </div>
+
+    <!-- Present List -->
+    <div class="student-list" id="presentList">
+      <!-- Filled by JS -->
+    </div>
+
+    <!-- Absent List -->
+    <div class="student-list" id="absentList" style="display: none;">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="empty-state" id="dashboardEmpty" style="display: none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64">
+        <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+      <p>لا توجد بيانات</p>
+      <p class="empty-hint">أضف طلاب وابدأ بمسح الباركودات</p>
+    </div>
+
+    <!-- Send SMS Button -->
+    <button class="sms-btn" id="sendSmsBtn">
+      📩 إرسال تنبيه الغياب
+    </button>
+
+    <!-- SMS Result -->
+    <div class="card sms-result-card" id="smsResult" style="display: none;">
+      <h3>📩 نتيجة الإرسال</h3>
+      <pre id="smsContent"></pre>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2" />
+          <line x1="7" y1="12" x2="17" y2="12" />
+        </svg>
+        <span>المسح</span>
+      </a>
+      <a href="admin.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+        <span>الإدارة</span>
+      </a>
+      <a href="dashboard.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <span>الحضور</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

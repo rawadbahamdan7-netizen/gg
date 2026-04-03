@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام الحضور المدرسي | تسجيل الدخول</title>
+  <meta name="description" content="نظام حضور مدرسي ذكي بالـ QR Code - سجل حضورك بمسح الكود">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body class="scanner-page">
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    <div class="floating-shape shape-4"></div>
+    <div class="floating-shape shape-5"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="scanner-container">
+    <!-- Header -->
+    <div class="scanner-header">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7V5a2 2 0 012-2h2"/>
+          <path d="M17 3h2a2 2 0 012 2v2"/>
+          <path d="M21 17v2a2 2 0 01-2 2h-2"/>
+          <path d="M7 21H5a2 2 0 01-2-2v-2"/>
+          <rect x="7" y="7" width="3" height="3"/>
+          <rect x="14" y="7" width="3" height="3"/>
+          <rect x="7" y="14" width="3" height="3"/>
+          <rect x="14" y="14" width="3" height="3"/>
+        </svg>
+      </div>
+      <h1>نظام الحضور المدرسي</h1>
+      <p class="subtitle">امسح الـ QR Code لتسجيل حضورك</p>
+    </div>
+
+    <!-- Camera Scanner -->
+    <div class="scanner-area" id="scannerArea">
+      <!-- Camera view -->
+      <div class="camera-section" id="cameraSection">
+        <div class="camera-container">
+          <div id="qr-reader" class="qr-reader"></div>
+          <div class="camera-overlay">
+            <div class="scan-frame">
+              <div class="frame-corner top-left"></div>
+              <div class="frame-corner top-right"></div>
+              <div class="frame-corner bottom-left"></div>
+              <div class="frame-corner bottom-right"></div>
+              <div class="scan-line"></div>
+            </div>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <button id="startCameraBtn" class="camera-btn active-btn">
+            📷 تشغيل الكاميرا
+          </button>
+          <button id="stopCameraBtn" class="camera-btn stop-btn" style="display:none;">
+            ⏹️ إيقاف الكاميرا
+          </button>
+        </div>
+      </div>
+
+      <!-- Manual input -->
+      <div class="divider">
+        <span>أو أدخل الكود يدوياً</span>
+      </div>
+
+      <div class="manual-input-wrapper">
+        <input 
+          type="text" 
+          id="barcodeInput" 
+          class="barcode-input" 
+          placeholder="أدخل كود الطالب هنا..."
+          autocomplete="off"
+          dir="ltr"
+        >
+        <button id="submitBarcode" class="scan-btn">
+          تسجيل ➜
+        </button>
+      </div>
+    </div>
+
+
+
+    <!-- Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/>
+          <line x1="7" y1="12" x2="17" y2="12"/>
+        </svg>
+        <span>المسح</span>
+      </a>
+      <a href="admin.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        <span>الإدارة</span>
+      </a>
+      <a href="dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>الحضور</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="scanner.js"></script>
+</body>
+</html>
